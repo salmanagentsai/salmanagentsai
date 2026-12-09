@@ -23,14 +23,13 @@ jobs:
           output_action: commit
           committer_message: "chore: update metrics.svg [Skip GitHub Action]"
 
-          # Layout: classic template, wide two-column mode, default metrics colours (no custom CSS)
+          # Layout: classic template, wide fixed two-column mode (large), default metrics colours (no custom CSS)
           template: classic
-          config_display: columns
+          config_display: large
           config_timezone: Asia/Karachi
           config_animations: yes
           plugins_errors_fatal: no
           commits_authoring: salmanagentsai
-          config_order: base.header, base.activity+community, base.repositories, habits, pagespeed, isocalendar, languages, topics, achievements
 
           # Base sections: header (name, join date, followers), activity, community stats, repositories (licenses, stars, forks, watchers)
           base: header, activity, community, repositories
@@ -46,7 +45,7 @@ jobs:
 
           # PageSpeed Insights score for the website
           # The API key is optional. Without one, Google can rate-limit shared runners.
-          plugin_pagespeed: yes
+          plugin_pagespeed: no # turn on once a free PAGESPEED_TOKEN key is added (Google rate-limits without one)
           plugin_pagespeed_url: https://salmanagents.com
           plugin_pagespeed_detailed: no
           plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
