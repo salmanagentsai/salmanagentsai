@@ -23,22 +23,20 @@ jobs:
           output_action: commit
           committer_message: "chore: update metrics.svg [Skip GitHub Action]"
 
-          # Layout and general behaviour
-          config_display: large
+          # Layout: classic template, wide two-column mode, default metrics colours (no custom CSS)
+          template: classic
+          config_display: columns
           config_timezone: Asia/Karachi
           config_animations: yes
           plugins_errors_fatal: no
           commits_authoring: salmanagentsai
+          config_order: base.header, base.activity+community, base.repositories, habits, pagespeed, isocalendar, languages, topics, achievements
 
-          # Base sections: header (profile), activity (recent events), repositories (stats)
-          base: header, activity, repositories
+          # Base sections: header (name, join date, followers), activity, community stats, repositories (licenses, stars, forks, watchers)
+          base: header, activity, community, repositories
           repositories_forks: no
 
-          # 1. Isometric contributions calendar
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-          # 2. Coding habits: commits per hour of day, per day of week, recent language activity
+          # Coding habits: commits per hour of day, per day of week, recent language activity
           plugin_habits: yes
           plugin_habits_from: 200
           plugin_habits_days: 14
@@ -46,54 +44,29 @@ jobs:
           plugin_habits_charts: yes
           plugin_habits_charts_type: graph
 
-          # 3. Most-used and recently-used languages
-          plugin_languages: yes
-          plugin_languages_indepth: yes
-          plugin_languages_sections: most-used, recently-used
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 8
-
-          # 4. PageSpeed Insights score for the website
+          # PageSpeed Insights score for the website
           # The API key is optional. Without one, Google can rate-limit shared runners.
           plugin_pagespeed: yes
           plugin_pagespeed_url: https://salmanagents.com
-          plugin_pagespeed_detailed: yes
+          plugin_pagespeed_detailed: no
           plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
 
-          # Salman Agents theme: black #0A0A0A / #131313 with lime #BEF80A
-          extras_css: |
-            :root {
-              background: #0A0A0A;
-              --color-calendar-graph-day-bg: #1C1D1A;
-              --color-calendar-graph-day-border: rgba(255, 255, 255, 0.05);
-              --color-calendar-graph-day-L1-bg: #2F3D12;
-              --color-calendar-graph-day-L2-bg: #4F7010;
-              --color-calendar-graph-day-L3-bg: #86B80C;
-              --color-calendar-graph-day-L4-bg: #BEF80A;
-              --color-calendar-graph-day-L1-border: rgba(255, 255, 255, 0.05);
-              --color-calendar-graph-day-L2-border: rgba(255, 255, 255, 0.05);
-              --color-calendar-graph-day-L3-border: rgba(255, 255, 255, 0.05);
-              --color-calendar-graph-day-L4-border: rgba(255, 255, 255, 0.05);
-            }
-            svg {
-              font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-              color: #B7BBAE;
-            }
-            h1, h2, h3 { color: #BEF80A; }
-            h2 { font-weight: 700; }
-            .field svg { fill: #BEF80A; }
-            .field.error, .field.error svg { color: #FF6B6B; fill: #FF6B6B; }
-            .chart-bars .entry { color: #8E9186; }
-            footer { color: #6F7367; }
-            .repository .name span:first-child,
-            .activity .repo, .activity .issue, .activity .commit .sha,
-            .markdown a, .blue { color: #BEF80A; }
-            .ct-line { stroke: #BEF80A !important; }
-            .ct-area { fill: #BEF80A !important; }
-            .label { background-color: rgba(190, 248, 10, 0.18); color: #BEF80A; }
-            /* Isometric calendar: recolour GitHub's default greens (inline fills) */
-            svg path[fill="#ebedf0"] { fill: #1C1D1A; }
-            svg path[fill="#9be9a8"] { fill: #2F3D12; }
-            svg path[fill="#40c463"] { fill: #4F7010; }
-            svg path[fill="#30a14e"] { fill: #86B80C; }
-            svg path[fill="#216e39"] { fill: #BEF80A; }
+          # Isometric contributions calendar (full year)
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+          # Most-used languages
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
+
+          # Starred topics, shown as icons ("Mastered technologies and topics")
+          plugin_topics: yes
+          plugin_topics_mode: icons
+          plugin_topics_limit: 15
+
+          # Achievements
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: C
